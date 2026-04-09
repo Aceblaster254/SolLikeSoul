@@ -1,0 +1,47 @@
+/* BASE LAYOUT */
+body {
+    font-family: Arial, sans-serif;
+    background: url("/static/background.png") no-repeat center center fixed;
+    background-size: cover;
+    text-align: center;
+    padding: 0;
+    margin: 0;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top:0; left:0; width: 100%; height: 100%;
+    background: linear-gradient(
+        270deg,
+        rgba(0,0,0,0.8),
+        rgba(50,50,50,0.6),
+        rgba(255,215,0,0.3)
+    );
+    background-size: 600% 600%;
+    animation: gradientMove 12s ease infinite;
+    z-index: -1;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* GLOBAL ANIMATIONS */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

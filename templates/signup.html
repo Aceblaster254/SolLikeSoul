@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+
+        <img src="/static/logo.jpeg" class="auth-logo">
+
+        <h2>Create Account</h2>
+
+        {% with messages = get_flashed_messages(category_filter=['error'], with_categories=true) %}
+            {% if messages %}
+                {% set category, message = messages[-1] %}
+                <div class="flash-message {{ category }}">
+                    {{ message }}
+                </div>  
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('auth.signup') }}">
+            <input name="name" placeholder="Name" required>
+            <input name="email" type="email" placeholder="Email" required>
+            <input name="password" type="password" placeholder="Password" required>
+            <input name="confirm_password" type="password" placeholder="Confirm Password" required>
+           
+            <button type="submit">Sign Up</button>
+        </form>
+        <a href="/auth/login">Already have an account? Login</a>
+        <a href="{{ url_for('homepage') }}">Back</a>
+    </div>
+
+</body>
+<

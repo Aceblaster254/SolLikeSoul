@@ -1,0 +1,138 @@
+h1 {
+    font-family: 'pacifico', cursive;
+    font-size: 4em;
+    margin-bottom: 0;
+    text-shadow: 
+        0 0 10px rgba(255,255,255,0.8),
+        0 0 20px rgba(255,255,255,0.6),
+        0 0 40px rgba(255,255,255,0.4);
+}
+
+.logo {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 20px;
+}
+
+.logo-box img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(6px);
+}
+
+.quote {
+    transition: opacity 0.5s ease;
+    font-size: 2em;
+    font-style: italic;
+    margin: 20px auto;
+    max-width: 600px;
+    color: #0e0e0d;
+    text-shadow: 0 0 10px rgba(92, 102, 109, 0.8);
+    font-family: cursive;
+}
+
+.buttons button {
+    margin: 10px;
+    padding: 15px 30px;
+    font-size: 1.2em;
+    cursor: pointer;
+    background: linear-gradient(45deg, #6f2331, #ff497c);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    transition: 0.4s;
+    box-shadow: 0 4px 15px rgba(255,5,85,0.4);
+}
+
+.buttons button:hover {
+    box-shadow: 0 8px 25px rgba(255, 5, 85, 0.6);
+    transform: translateY(-2px);
+}
+
+.newsletter input {
+    padding: 12px;
+    font-size: 1em;
+    width: 280px;
+    border-radius: 25px;
+    border: none;
+    margin-right: 10px;
+}
+
+.newsletter button {
+    padding: 12px 25px;
+    font-size: 1em;
+    border-radius: 5px;
+    border: none;
+    background: #a9203c;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.newsletter button:hover {
+    background: #ff497c;
+    transform: translateY(-1px);
+}
+
+.music-preview {
+    margin: 30px 0;
+    opacity: 0;
+    animation: fadeInUp 2s ease forwards;
+    animation-delay: 1s;
+}
+
+/* CONTACTS SECTION */
+.contacts {
+    margin-top: 50px;
+    padding: 30px;
+    background: rgba(0,0,0,0.6);
+    border-top: 2px solid rgba(255,165,0,0.6);
+    text-align: center;
+    color: white;
+}
+
+.contacts h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(255,165,0,0.8);
+}
+
+.social-links a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #ff9a00;
+    font-weight: 600;
+    transition: color 0.3s ease, text-shadow 0.3s ease;
+    font-size: 1.2em;
+}
+
+.social-links a i {
+    margin-right: 8px;
+}
+
+.social-links a:hover {
+    color: #ffd700;
+    text-shadow: 0 0 8px rgba(255,165,0,0.8);
+}
+
+/* ANIMATIONS */
+h1, .quote, .buttons, .newsletter {
+    opacity: 0;
+    animation: fadeInUp 1.5s ease forwards;
+}
+
+h1 { animation-delay: 0.5s; }
+.quote { animation-delay: 1s; }
+.buttons { animation-delay: 1.5s; }
+.newsletter { animation-delay: 2s; }
+
+/* MOBILE */
+@media (max-width: 600px) {
+    h1 { font-size: 2.5em; }
+    .quote { font-size: 1.5em; }
+    .buttons button { padding: 12px 20px; font-size: 1em; }
+    .newsletter input { width: 200px; }
+}

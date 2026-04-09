@@ -1,0 +1,116 @@
+/* AUTH PAGE LAYOUT */
+.auth-container {
+    max-width: 400px;
+    margin: 120px auto;
+    padding: 40px;
+    border-radius: 20px;
+
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(12px);
+
+    box-shadow: 
+        0 0 20px rgba(255, 165, 0, 0.2),
+        0 0 40px rgba(0, 0, 0, 0.6);
+
+    animation: fadeInUp 1s ease;
+}
+
+/* TITLE */
+.auth-container h2 {
+    font-family: 'pacifico', cursive;
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(192, 191, 190, 0.8);
+}
+
+/* INPUT FIELDS */
+.auth-container input {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+
+    background: rgba(255,255,255,0.1);
+    color: white;
+}
+
+/* PLACEHOLDER COLOR */
+.auth-container input::placeholder {
+    color: rgba(255,255,255,0.6);
+}
+
+/* BUTTON */
+.auth-container button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: linear-gradient(45deg, #6f2331, #ff497c);
+    color: white;
+
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: 0.3s;
+
+    box-shadow: 0 4px 15px rgba(255,5,85,0.4);
+}
+
+.auth-container button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255,5,85,0.6);
+}
+
+/* LINKS */
+.auth-container a {
+    display: block;
+    margin-top: 15px;
+    color: #ff9a00;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.auth-container a:hover {
+    color: #ffd700;
+    text-shadow: 0 0 8px rgba(255,165,0,0.8);
+}
+
+/* LOGO (OPTIONAL) */
+.auth-logo {
+    width: 80px;
+    margin-bottom: 15px;
+    border-radius: 50%;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .auth-container {
+        margin: 80px 20px;
+        padding: 30px;
+    }
+}
+
+.flash-message {
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Default style */
+.flash-message {
+  background-color: #f8d7da; /* light red */
+  color: #721c24;            /* dark red text */
+  border: 1px solid #f5c6cb;
+}
+
+/* Success variant */
+.flash-message.success {
+  background-color: #d4edda; /* light green */
+  color: #155724;            /* dark green text */
+  border: 1px solid #c3e6cb;
+}

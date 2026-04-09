@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Music</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>⚙️ Admin</h2>
+        <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('admin_quotes') }}">Quotes</a>
+        <a href="{{ url_for('admin_merch') }}">Merch</a>
+        <a href="{{ url_for('admin_events') }}">Events</a>
+        <a href="{{ url_for('auth.logout') }}">Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+    <!-- HEADING -->
+    <h1>🎧 Manage Music</h1>
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <p style="color: lightgreen;">{{ message }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- TWO-COLUMN CONTENT -->
+    <div class="content-row">
+
+        <!-- LEFT: ADD MUSIC FORM -->
+        <div class="form-column">
+            <form method="POST" enctype="multipart/form-data" class="admin-form">
+                <input name="title" placeholder="Song Title" required>     
+                <input name="artist_name" placeholder="Artist Name" required>
+                <input type="file" name="cover_image_url" accept="image/*">
+                <select name="platform" required>
+                    <option value="">Select Platform</option>
+                    <option value="Spotify">Spotify</option>
+                    <option value="Apple Music">Apple Music</option>
+                    <option value="YouTube">YouTube</option>
+                    <option value="SoundCloud">SoundCloud</option>
+                </select>
+                <select name="type" required>
+                    <option value="">Select Type</option>
+                    <option value="single">Single</option>
+                    <option value="album">Album</option>
+                </select> 
+                <input name="embed_url" placeholder="Embed URL" required>
+
+                
+                <label>
+                    <input type="checkbox" name="featured"> Featured Track
+                </label>
+                
+
+                <button type="submit">Add Music</button>
+            </form>
+        </div>
+
+        <!-- RIGHT: MUSIC LIST -->
+        <div class="list-column">
+            <div class="music-list" id="sortable">
+                {% for m in music %}    
+                <div class="card" data-id="{{ m.id }}">
+
+                        <div class="drag-handle">☰</div>
+
+                        {% if m.cover_image_url %}
+                        <img src="{{ url_for('static', filename='uploads/' + m.cover_image_url) }}" class="cover">
+                        {% endif %}
+
+                        <h3>{{ m.title }}</h3>
+                        <p>{{ m.artist_name }} • {{ m.platform }} • {{ m.type }}</p>
+
+                        <form method="POST" action="{{ url_for('feature_music', id=m.id) }}">
+                            <button type="submit" {% if m.featured %}style="background:gold;"{% endif %}>
+                                {% if m.featured %}⭐ Featured{% else %}Feature{% endif %}
+                            </button>
+                        </form>
+
+
+                        <button onclick="togglePlayer('{{ m.id }}')">▶ Play</button>
+
+                        <div id="player-{{ m.id }}" style="display:none;">
+                            <iframe 
+                                src="{{ m.embed_url }}"
+                                width="100%"
+                                height="80"
+                                frameborder="0"
+                                allow="autoplay; encrypted-media">
+                            </iframe>
+                        </div>
+
+                    </div>
+                    <div style="margin-top:10px;">
+                        <a href="/admin/music/edit/{{ m.id }}"><button>Edit</button></a>
+                        <a href="/admin/music/delete/{{ m.id }}" onclick="return confirm('Delete this track?')"><button style="background:red;">Delete</button></a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- SCRIPT AT BOTTOM placeholder -->
+<script>
+    const platformSelect = document.getElementById('platform');
+    const embedInput = document.getElementById('embed_url');
+    const hintText = document.getElementById('hint-text');
+
+    const placeholders = {
+        "Spotify": "e.g. https://open.spotify.com/embed/track/...",
+        "Apple Music": "e.g. https://embed.music.apple.com/...",
+        "YouTube": "e.g. https://www.youtube.com/embed/VIDEO_ID",
+        "SoundCloud": "e.g. https://w.soundcloud.com/player/?url=..."
+    };
+
+    if (platformSelect) {
+        platformSelect.addEventListener('change', () => {
+            const platform = platformSelect.value;
+
+            if (placeholders[platform]) {
+                embedInput.placeholder = placeholders[platform];
+                hintText.innerText = "Use embed format for " + platform;
+            } else {
+                embedInput.placeholder = "Enter embed URL";
+                hintText.innerText = "";
+            }
+        });
+    }
+
+    // Music player toggle function
+    function togglePlayer(id) {
+        document.querySelectorAll('[id^="player-"]').forEach(player => {
+            player.style.display = 'none';
+        });
+
+        const selected = document.getElementById('player-' + id);
+
+        if (selected) {
+            selected.style.display = 'block';
+        }
+        
+    }
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
+<script>
+    const sortable = new Sortable(document.getElementById('sortable'), {
+        animation: 150,
+        ghostClass: 'dragging',
+
+        onEnd: function () {
+            let order = [];
+
+            document.querySelectorAll('.card').forEach((el, index) => {
+                order.push({
+                    id: el.dataset.id,
+                    position: index
+                });
+            });
+
+            fetch("/admin/music/reorder", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(order)
+            });
+        }
+    });
+</script>

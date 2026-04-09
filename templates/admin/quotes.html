@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Manage Quotes</h2>
+
+    <form method="POST">
+        <input name="text" placeholder="Enter quote" required>
+        <button type="submit">Add Quote</button>
+    </form>
+
+    <ul>
+        {% for q in quotes %}
+            <li>{{ q.text }}</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

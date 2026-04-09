@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+    
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>⚙️ Admin</h2>
+
+        <a href="/admin/quotes">Quotes</a>
+        <a href="/admin/music">Music</a>
+        <a href="/admin/events">Events</a>
+        <a href="/admin/merch">Merch</a>
+        <a href="/auth/logout">Logout</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <h1>Admin Panel</h1>
+        <p>Control everything from here.</p>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Music</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <!-- HEADING -->
+        <h1>✏️ Edit Track</h1>
+
+        <!-- EDIT FORM -->
+        <form method="POST" enctype="multipart/form-data" class="admin-form">
+
+            <input name="title" value="{{ music.title }}" required>
+            <input name="artist_name" value="{{ music.artist_name }}" required>
+
+            <!-- Cover image preview -->
+            {% if music.cover_image_url %}
+            <img src="{{ url_for('static', filename='uploads/' + music.cover_image_url) }}" class="cover" style="max-width:200px; margin:10px 0;">
+            {% endif %}
+            <input type="file" name="cover_image_url" accept="image/*">
+
+            <select name="platform">
+                <option value="Spotify" {% if music.platform == "Spotify" %}selected{% endif %}>Spotify</option>
+                <option value="Apple Music" {% if music.platform == "Apple Music" %}selected{% endif %}>Apple Music</option>
+                <option value="YouTube" {% if music.platform == "YouTube" %}selected{% endif %}>YouTube</option>
+                <option value="SoundCloud" {% if music.platform == "SoundCloud" %}selected{% endif %}>SoundCloud</option>
+            </select>
+
+            <select name="type">
+                <option value="single" {% if music.type == "single" %}selected{% endif %}>Single</option>
+                <option value="album" {% if music.type == "album" %}selected{% endif %}>Album</option>
+            </select>
+
+            <input name="embed_url" value="{{ music.embed_url }}" required>
+
+            <button type="submit">Save Changes</button>
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
