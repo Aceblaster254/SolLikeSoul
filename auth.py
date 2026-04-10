@@ -75,11 +75,11 @@ def login():
 
         if not user:
             flash('No such user exists. Please sign up first.', 'error')
-            return render_template("auth.login")
+            return render_template("login.html")
         
         if not user or not check_password_hash(user.password_hash, password):
             flash('Invalid email or password', 'error')
-            return render_template("auth.login")
+            return render_template("login.html")
         login_user(user)
         
 

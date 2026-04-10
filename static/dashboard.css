@@ -66,18 +66,19 @@
     background: rgba(255,255,255,0.05);
     padding: 15px;
     border-radius: 15px;
-    backdrop-filter: blur(10px);
     transition: all 0.3s ease;
     position: relative;
     font-family: pacifico, cursive;
     text-align: left;
     color: #4d091d;
+    overflow: hidden;
 }
 
 .music-card:hover {
     transform: translateY(-8px) scale(1.02);
     box-shadow: 0 10px 30px rgba(255,73,124,0.3);
 }
+
 
 /* GLOW BORDER */
 .music-card::before {
@@ -86,6 +87,8 @@
     inset: 0;
     border-radius: 15px;
     padding: 1px;
+    pointer-events: none;
+    z-index: 0;
     background: linear-gradient(45deg, transparent, #ff497c, transparent);
     mask:
         linear-gradient(#000 0 0) content-box,
@@ -123,6 +126,9 @@
     color: white;
     cursor: pointer;
     transition: 0.3s;
+    pointer-events: auto;
+    z-index: 10;
+    position: relative;
 }
 
 .music-card button:hover {
@@ -133,17 +139,23 @@
 /* PLAYER */
 .player {
     margin-top: 10px;
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.4s ease;
+    position: relative;
+    display: none;
+    z-index: 3;
+
+    
 }
 
 .player.active {
-    max-height: 100px;
+    display: block;
 }
 
 .player iframe {
     border-radius: 10px;
+    position: relative;
+    z-index: 4;
+    pointer-events: auto;
+    
 }
 
 /* FEATURED SECTION */

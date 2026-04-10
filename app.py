@@ -104,7 +104,7 @@ def dashboard():
         featured=featured)
 
 # User music page
-@app.route('/music')
+@app.route('/user/music')
 @login_required
 def music():
     music = Music.query.order_by(Music.position.asc()).all()

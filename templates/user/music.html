@@ -15,11 +15,10 @@
     <div class="sidebar">
         <h2>🎧 SolLikeSoul</h2>
 
-        <a href="/dashboard">Home</a>
-        <a href="/music">Music</a>
-        <a href="#">Events</a>
-        <a href="#">Merch</a>
-        <a href="#">Settings</a>
+        <a href="{{ url_for('dashboard') }}">Home</a>
+        <a href="/user/events">Events</a>
+        <a href="/user/merch">Merch</a>
+        <a href="/user/settings">Settings</a>
         <a href="/auth/logout">Logout</a>
     </div>
 
@@ -41,7 +40,7 @@
                 <h3>{{ m.title }}</h3>
                 <p>{{ m.artist_name }}</p>
 
-                <button onclick="togglePlayer('{{ m.id }}'); setDynamicBackground();">
+                 <button onclick="togglePlayer('player-{{ m.id }}')">
                     ▶ Play
                 </button>
 
@@ -64,14 +63,6 @@
 </div>
 
 <script>
-function togglePlayer(id) {
-    document.querySelectorAll('.player').forEach(p => {
-        p.style.display = "none";
-    });
-
-    const selected = document.getElementById("player-" + id);
-    if (selected) selected.style.display = "block";
-}
 
 function setDynamicBackground() {
     const colors = [
@@ -85,6 +76,19 @@ function setDynamicBackground() {
     document.getElementById("main-content").style.background = random;
 }
 </script>
+
+<script>
+function togglePlayer(id) {
+    console.log("togglePlayer called with:", id);
+
+    const el = document.getElementById(id);
+    if (el) {
+        el.classList.toggle('active');
+        console.log("Activated:", el.id);
+    }
+}
+</script>
+
 
 </body>
 </html>
